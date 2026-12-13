@@ -428,14 +428,14 @@ wheels = [
 
 [[package]]
 name = "reactivex"
-version = "6.1.1"
+version = "6.1.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/56/90/210e87d54570413d5daccd2b17cdef89819541f16c2b6891c66fdf7a0a19/reactivex-6.1.1.tar.gz", hash = "sha256:565105732fd6c6bb2eb0ce12f8252da76c3c8529bc65637e8cf5f7c0f12bc07f", size = 140259, upload-time = "2026-11-16T07:57:41.417Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/39/b7/4aa9bf8563ba379a3aee85c3ab501b22b4e06879bb0ee1607d480c6194c4/reactivex-6.1.2.tar.gz", hash = "sha256:cf5abc2a69d12f941c0027bb27b58f47e9e3747277f0e3b18600e54e5a810ee3", size = 145380, upload-time = "2026-12-11T20:53:06.685Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/53/2d/a5678a84dc3dd9d222ea83de88fc0a8ad255f390da0d4e70af9820d198dd/reactivex-6.1.1-py3-none-any.whl", hash = "sha256:8f68874c0dc7a597ebd675385c90728576daf96e4d6be8138e7783a0d5013999", size = 261017, upload-time = "2026-11-16T07:57:39.959Z" },
+    { url = "https://files.pythonhosted.org/packages/69/f2/b54b31da2bcf1cfa7b9c5f39deb66462178c091ba497c467b4e767ef650a/reactivex-6.1.2-py3-none-any.whl", hash = "sha256:6823fff042f0bc6035c6f09b8de594deaabcca3ead6319ee1e4e28a948ea0e1c", size = 266719, upload-time = "2026-12-11T20:53:05.511Z" },
 ]
 
 [[package]]

@@ -47,19 +47,19 @@ def client(monkeypatch):
 class TestRoutes:
     def test_index_returns_html(self, client):
         test_client, mock_redis, _ = client
-        mock_redis.mget.side_effect = [
-            [b"mtr output", b"mtr output 2"],
-            [b"dig output", b"dig output 2"],
-        ]
+        mock_redis.mget.return_value = [b"mtr output", None, None, b"dig output"]
 
         response = test_client.get("/")
 
         assert response.status_code == 200
         assert b"<!DOCTYPE html>" in response.data
+        assert b"mtr output" in response.data
+        assert b"dig output" in response.data
+        mock_redis.mget.assert_called_once()
 
     def test_index_with_empty_redis(self, client):
         test_client, mock_redis, _ = client
-        mock_redis.mget.side_effect = [[None, None], [None, None]]
+        mock_redis.mget.return_value = [None] * 4
 
         response = test_client.get("/")
 
@@ -67,14 +67,16 @@ class TestRoutes:
 
     def test_json_endpoint(self, client):
         test_client, mock_redis, _ = client
-        mock_redis.mget.side_effect = [
-            [b"mtr output", b"mtr output 2"],
-            [b"dig output", b"dig output 2"],
+        mock_redis.mget.return_value = [
+            b"mtr output", b"mtr output 2", b"dig output", b"dig output 2"
         ]
 
         response = test_client.get("/json")
 
         assert response.status_code == 200
+        mock_redis.mget.assert_called_once_with(
+            ["mtr_8.8.8.8", "mtr_1.1.1.1", "dig_8.8.8.8", "dig_1.1.1.1"]
+        )
         assert response.json["mtr"]["targets"] == ["8.8.8.8", "1.1.1.1"]
         assert response.json["mtr"]["results"] == {
             "8.8.8.8": "mtr output",
@@ -87,7 +89,7 @@ class TestRoutes:
 
     def test_json_endpoint_structure(self, client):
         test_client, mock_redis, _ = client
-        mock_redis.mget.side_effect = [[b"mtr output", b"mtr output 2"], [None, None]]
+        mock_redis.mget.return_value = [b"mtr output", b"mtr output 2", None, None]
 
         response = test_client.get("/json")
 

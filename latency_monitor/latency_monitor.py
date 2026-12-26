@@ -59,7 +59,11 @@ class App:
         self.influx_write_api = self.influx.write_api(write_options=SYNCHRONOUS)
         self.influx_query_api = self.influx.query_api()
 
-        self.targets = environ.get("TARGETS", "1.1.1.1").split(",")
+        self.targets = [
+            target.strip()
+            for target in environ.get("TARGETS", "1.1.1.1").split(",")
+            if target.strip()
+        ]
 
 
 app = App()

@@ -5,7 +5,7 @@ import sys
 TEST_ENVIRONMENT = {
     "REDIS_HOST": "localhost",
     "REDIS_PORT": "6379",
-    "TARGETS": "1.1.1.1, 8.8.8.8 ",
+    "TARGETS": "1.1.1.1,  , 8.8.8.8 ,",
     "INFLUXDB_V2_URL": "http://localhost:8086",
     "INFLUXDB_V2_ORG": "test-org",
     "INFLUXDB_V2_TOKEN": "test-token",

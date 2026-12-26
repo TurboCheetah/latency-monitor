@@ -60,7 +60,9 @@ class App:
         self.influx_query_api = self.influx.query_api()
 
         self.targets = [
-            target.strip() for target in environ.get("TARGETS", "1.1.1.1").split(",")
+            target.strip()
+            for target in environ.get("TARGETS", "1.1.1.1").split(",")
+            if target.strip()
         ]
 
 

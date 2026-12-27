@@ -98,6 +98,13 @@ HOST: server                      Loss%   Snt   Last   Avg  Best  Wrst StDev
         with pytest.raises(ValueError, match="Target IP 8.8.8.8 not found in MTR output"):
             parse_mtr(output, "8.8.8.8")
 
+    def test_parse_mtr_ignores_target_suffix_in_another_hop(self):
+        earlier = "  1.|-- 11.1.1.1  0.0% 10 1 2 1 3 0"
+        with pytest.raises(ValueError, match="not found"):
+            parse_mtr(earlier, "1.1.1.1")
+        target = "  2.|-- 1.1.1.1  0.0% 10 5 6 5 7 0"
+        assert parse_mtr(earlier + "\n" + target, "1.1.1.1")["avg"] == 6
+
     def test_parse_mtr_empty_output(self):
         with pytest.raises(ValueError, match="Target IP 8.8.8.8 not found in MTR output"):
             parse_mtr("", "8.8.8.8")

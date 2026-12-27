@@ -53,7 +53,7 @@ def parse_mtr(output: str, target_ip: str) -> dict[str, float | int]:
     """
 
     regex = re.compile(
-        rf"{re.escape(target_ip)}\s+"
+        rf"(?<!\S){re.escape(target_ip)}\s+"
         r"(?P<Loss>\S+)%\s+"
         r"(?P<Snt>\d+)\s+"
         r"(?P<Last>[\d.]+)\s+"

@@ -5,7 +5,7 @@ import sys
 TEST_ENVIRONMENT = {
     "REDIS_HOST": "localhost",
     "REDIS_PORT": "6379",
-    "TARGETS": "1.1.1.1",
+    "TARGETS": "1.1.1.1,  , 8.8.8.8 ,",
     "INFLUXDB_V2_URL": "http://localhost:8086",
     "INFLUXDB_V2_ORG": "test-org",
     "INFLUXDB_V2_TOKEN": "test-token",
@@ -21,6 +21,7 @@ from latency_monitor.mtr import app as mtr_app, run_mtr
 from latency_monitor.dig import app as dig_app, run_dig
 
 assert app is mtr_app is dig_app
+assert app.targets == ["1.1.1.1", "8.8.8.8"]
 assert app.celery is celery
 assert app.flask is flask
 assert run_mtr.name == "latency_monitor.mtr.run_mtr"

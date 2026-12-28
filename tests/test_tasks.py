@@ -18,21 +18,8 @@ def mock_app(monkeypatch):
         if mod.startswith("latency_monitor"):
             del sys.modules[mod]
 
-    mock_redis_instance = MagicMock()
-    mock_influx_instance = MagicMock()
-    mock_write_api = MagicMock()
-    mock_influx_instance.write_api.return_value = mock_write_api
-
-    with patch("redis.Redis", return_value=mock_redis_instance), patch(
-        "influxdb_client.InfluxDBClient.from_env_properties",
-        return_value=mock_influx_instance,
-    ):
+    with patch("redis.Redis"), patch("influxdb_client.InfluxDBClient.from_env_properties"):
         from latency_monitor.latency_monitor import app
-
-        app.redis = mock_redis_instance
-        app.influx = mock_influx_instance
-        app.influx_write_api = mock_write_api
-        app.targets = ["8.8.8.8"]
 
         yield app
 

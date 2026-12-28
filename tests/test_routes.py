@@ -15,26 +15,19 @@ def client(monkeypatch):
     monkeypatch.setenv("INFLUXDB_BUCKET", "test-bucket")
 
     mock_redis = MagicMock()
-    mock_influx = MagicMock()
-    mock_write_api = MagicMock()
     mock_celery = MagicMock()
 
     for module_name in list(sys.modules):
         if module_name.startswith("latency_monitor"):
             del sys.modules[module_name]
 
-    with patch("redis.Redis", return_value=mock_redis), patch(
-        "influxdb_client.InfluxDBClient.from_env_properties",
-        return_value=mock_influx,
+    with (
+        patch("redis.Redis", return_value=mock_redis),
+        patch("influxdb_client.InfluxDBClient.from_env_properties"),
     ):
-        mock_influx.write_api.return_value = mock_write_api
         from latency_monitor.latency_monitor import app
 
-        monkeypatch.setattr(app, "redis", mock_redis)
-        monkeypatch.setattr(app, "influx", mock_influx)
-        monkeypatch.setattr(app, "influx_write_api", mock_write_api)
         monkeypatch.setattr(app, "celery", mock_celery)
-        monkeypatch.setattr(app, "targets", ["8.8.8.8", "1.1.1.1"])
 
         with app.flask.test_client() as test_client:
             yield test_client, mock_redis, mock_celery
